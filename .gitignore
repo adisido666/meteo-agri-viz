@@ -1,0 +1,35 @@
+# ── 数据与产出（体积大，可由 01_download.py / 03_run_pipeline.py 重新生成）──
+data/raw/json/
+data/raw/daily_agromet.csv
+data/raw/isd-history.csv
+data/processed/
+output/
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.python-version
+
+# ── Spark / Hadoop ──
+spark-warehouse/
+metastore_db/
+derby.log
+logs/
+
+# ── 数据库连接配置（含明文密码，不入库）──
+config/db.json
+
+# ── IDE / OS ──
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ── 测试缓存 / 打包产物 / 历史备份 / 本机路径清单 ──
+.pytest_cache/
+*.zip
+_原目录遗留备份/
+docs/系统全量路径清单.md

@@ -1,0 +1,34 @@
+# 基于 Spark 的农业气象大数据分析与可视化系统 —— Python 依赖
+#
+# 环境要求：
+#   Python 3.10 - 3.12（PySpark 3.5 官方支持上限为 3.12）
+#   JDK 8 / 11 / 17（必须，需设置 JAVA_HOME 环境变量）
+#
+# 安装：
+#   pip install -r requirements.txt
+#
+# 注意：pandas 必须锁在 2.x。pandas 3.0 改变了字符串 dtype 与 groupby.apply
+#      行为，会导致 PySpark 3.5 的 createDataFrame / applyInPandas 异常。
+
+# 注意：Python 3.12 起标准库移除了 distutils，而 PySpark 3.5 的
+#      toPandas() / createDataFrame() 仍依赖 distutils.version.LooseVersion。
+#      setuptools 会通过 _distutils_hack 提供 distutils 兼容层，因此必须安装。
+setuptools>=70
+
+pyspark==3.5.3
+pandas==2.2.3
+numpy<2.3
+pyarrow>=15.0
+scipy>=1.11
+scikit-learn>=1.3
+
+fastapi>=0.110
+uvicorn[standard]>=0.27
+requests>=2.31
+
+# 结果集市存储（MySQL 8.0）。服务层通过它读取分析结果，
+# 不可用时自动降级为读取 output/*.json，故本依赖缺失不影响演示。
+pymysql>=1.1
+
+# 测试框架（python -m pytest tests -q）
+pytest>=7.4
